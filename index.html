@@ -1,0 +1,1184 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>محمد جميل — مطور تطبيقات موبايل Flutter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --black: #0a0a0a;
+        --white: #f5f3ee;
+        --accent: #4f6ef7;
+        --accent2: #e8f055;
+        --muted: #6b6b6b;
+        --card-bg: #141414;
+        --border: rgba(255, 255, 255, 0.08);
+      }
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--black);
+        color: var(--white);
+        font-family: "Tajawal", sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* ============ NAVIGATION ============ */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        padding: 1.5rem 3rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 100;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+        background: rgba(10, 10, 10, 0.75);
+      }
+      .nav-logo {
+        font-family: "Cairo", sans-serif;
+        font-size: 1.15rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .nav-logo span {
+        color: var(--accent);
+      }
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.82rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--white);
+      }
+      .nav-cta {
+        background: var(--accent);
+        color: #fff;
+        text-decoration: none;
+        padding: 0.6rem 1.4rem;
+        border-radius: 100px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .nav-cta:hover {
+        background: #3a58e0;
+        transform: scale(1.03);
+      }
+      /* ============ HERO ============ */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 8rem 3rem 5rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse 60% 50% at 70% 50%,
+            rgba(79, 110, 247, 0.13) 0%,
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 40% 40% at 20% 80%,
+            rgba(232, 240, 85, 0.07) 0%,
+            transparent 60%
+          );
+      }
+      .hero-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025) 1px,
+            transparent 1px
+          );
+        background-size: 60px 60px;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 900px;
+      }
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(79, 110, 247, 0.12);
+        border: 1px solid rgba(79, 110, 247, 0.3);
+        color: #8ba3f9;
+        padding: 0.4rem 1rem;
+        border-radius: 100px;
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 2rem;
+        animation: fadeUp 0.8s ease both;
+      }
+      .hero-tag::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        background: var(--accent);
+        border-radius: 50%;
+        animation: pulse 2s ease infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(1.5);
+        }
+      }
+      h1 {
+        font-family: "Cairo", sans-serif;
+        font-size: clamp(3.5rem, 8vw, 7rem);
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        margin-bottom: 1.5rem;
+        animation: fadeUp 0.8s 0.1s ease both;
+      }
+      h1 .accent {
+        color: var(--accent);
+      }
+      h1 .outline {
+        -webkit-text-stroke: 1px rgba(245, 243, 238, 0.35);
+        color: transparent;
+      }
+      .hero-sub {
+        font-size: 1.1rem;
+        color: var(--muted);
+        max-width: 540px;
+        margin-bottom: 2rem;
+        line-height: 1.75;
+        font-weight: 300;
+        animation: fadeUp 0.8s 0.2s ease both;
+      }
+      .hero-sub strong {
+        color: var(--white);
+        font-weight: 500;
+      }
+      .tech-pills {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-bottom: 2.5rem;
+        animation: fadeUp 0.8s 0.25s ease both;
+      }
+      .pill {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        padding: 0.3rem 0.85rem;
+        border-radius: 100px;
+        font-size: 0.78rem;
+        color: #aaa;
+        letter-spacing: 0.03em;
+        transition: all 0.2s;
+      }
+      .pill:hover {
+        background: rgba(79, 110, 247, 0.1);
+        border-color: rgba(79, 110, 247, 0.35);
+        color: #8ba3f9;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        animation: fadeUp 0.8s 0.3s ease both;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+        text-decoration: none;
+        padding: 1rem 2rem;
+        border-radius: 100px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.25s;
+      }
+      .btn-primary:hover {
+        background: #3a58e0;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 40px rgba(79, 110, 247, 0.3);
+      }
+      .btn-secondary {
+        background: transparent;
+        color: var(--white);
+        text-decoration: none;
+        padding: 1rem 2rem;
+        border-radius: 100px;
+        font-size: 0.95rem;
+        border: 1px solid var(--border);
+        transition: all 0.25s;
+      }
+      .btn-secondary:hover {
+        border-color: rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .hero-stats {
+        position: absolute;
+        left: 3rem;
+        bottom: 4rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        animation: fadeUp 0.8s 0.4s ease both;
+      }
+      .stat {
+        text-align: left;
+      }
+      .stat-num {
+        font-family: "Cairo", sans-serif;
+        font-size: 2.5rem;
+        font-weight: 800;
+        line-height: 1;
+        color: var(--accent2);
+      }
+      .stat-label {
+        font-size: 0.72rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      /* ============ SERVICES ============ */
+      section {
+        padding: 6rem 3rem;
+      }
+      .section-label {
+        font-size: 0.72rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 0.8rem;
+      }
+      .section-title {
+        font-family: "Cairo", sans-serif;
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        margin-bottom: 1rem;
+      }
+      .section-sub {
+        color: var(--muted);
+        font-size: 1rem;
+        max-width: 480px;
+        line-height: 1.7;
+        font-weight: 300;
+      }
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1px;
+        margin-top: 4rem;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .service-card {
+        background: var(--card-bg);
+        padding: 2.5rem 2rem;
+        transition: background 0.25s;
+        position: relative;
+        overflow: hidden;
+      }
+      .service-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(79, 110, 247, 0.06),
+          transparent
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .service-card:hover {
+        background: #1a1a1a;
+      }
+      .service-card:hover::before {
+        opacity: 1;
+      }
+      .service-icon {
+        font-size: 1.8rem;
+        margin-bottom: 1.2rem;
+        display: block;
+      }
+      .service-card h3 {
+        font-family: "Cairo", sans-serif;
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin-bottom: 0.7rem;
+      }
+      .service-card p {
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.6;
+        font-weight: 300;
+      }
+      /* ============ PORTFOLIO ============ */
+      #portfolio {
+        padding: 6rem 3rem;
+      }
+      .portfolio-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 3.5rem;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 1.5rem;
+      }
+      .project-card {
+        background: var(--card-bg);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s,
+          border-color 0.3s;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+      .project-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+        border-color: rgba(79, 110, 247, 0.3);
+      }
+      .project-card {
+        grid-column: span 4;
+      }
+      .project-img {
+        width: 100%;
+        aspect-ratio: 16/10;
+        object-fit: cover;
+        object-position: center top;
+        display: block;
+        transition: transform 0.5s;
+        background: repeating-linear-gradient(
+          135deg,
+          #1a1a1a,
+          #1a1a1a 10px,
+          #161616 10px,
+          #161616 20px
+        );
+        color: var(--muted);
+        font-size: 0.75rem;
+      }
+      .project-card:hover .project-img {
+        transform: scale(1.03);
+      }
+      .project-info {
+        padding: 1.5rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .project-tags {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-bottom: 0.8rem;
+      }
+      .tag {
+        font-size: 0.68rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 0.22rem 0.65rem;
+        border-radius: 100px;
+        font-weight: 500;
+      }
+      .tag-blue {
+        background: rgba(79, 110, 247, 0.15);
+        color: #8ba3f9;
+        border: 1px solid rgba(79, 110, 247, 0.2);
+      }
+      .tag-pink {
+        background: rgba(236, 72, 153, 0.12);
+        color: #f472b6;
+        border: 1px solid rgba(236, 72, 153, 0.2);
+      }
+      .tag-red {
+        background: rgba(239, 68, 68, 0.12);
+        color: #f87171;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+      }
+      .tag-green {
+        background: rgba(34, 197, 94, 0.12);
+        color: #4ade80;
+        border: 1px solid rgba(34, 197, 94, 0.2);
+      }
+      .tag-teal {
+        background: rgba(20, 184, 166, 0.12);
+        color: #2dd4bf;
+        border: 1px solid rgba(20, 184, 166, 0.2);
+      }
+      .tag-purple {
+        background: rgba(168, 85, 247, 0.14);
+        color: #c084fc;
+        border: 1px solid rgba(168, 85, 247, 0.25);
+      }
+      .project-info h3 {
+        font-family: "Cairo", sans-serif;
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+        letter-spacing: -0.01em;
+      }
+      .project-info p {
+        color: var(--muted);
+        font-size: 0.85rem;
+        line-height: 1.55;
+        font-weight: 300;
+        flex: 1;
+      }
+      .project-arrow {
+        position: absolute;
+        top: 1.2rem;
+        right: 1.2rem;
+        width: 36px;
+        height: 36px;
+        background: rgba(255, 255, 255, 0.07);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        opacity: 0;
+        transform: scale(0.8);
+        transition: all 0.25s;
+        backdrop-filter: blur(4px);
+      }
+      .project-card:hover .project-arrow {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .ui-badge {
+        position: absolute;
+        bottom: 1rem;
+        left: 1rem;
+        background: rgba(232, 240, 85, 0.12);
+        border: 1px solid rgba(232, 240, 85, 0.25);
+        color: var(--accent2);
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.2rem 0.65rem;
+        border-radius: 100px;
+      }
+      /* ============ WHY SECTION ============ */
+      .why-section {
+        background: linear-gradient(135deg, #0d0f1f 0%, #0a0a0a 100%);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+      .why-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: center;
+      }
+      .why-list {
+        margin-top: 2.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .why-item {
+        display: flex;
+        gap: 1.2rem;
+        align-items: flex-start;
+        padding: 1.2rem;
+        border-radius: 12px;
+        border: 1px solid transparent;
+        transition: all 0.25s;
+      }
+      .why-item:hover {
+        background: rgba(79, 110, 247, 0.05);
+        border-color: rgba(79, 110, 247, 0.15);
+      }
+      .why-icon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        background: rgba(79, 110, 247, 0.12);
+        border: 1px solid rgba(79, 110, 247, 0.2);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+      }
+      .why-item h4 {
+        font-family: "Cairo", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin-bottom: 0.3rem;
+      }
+      .why-item p {
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-weight: 300;
+        line-height: 1.5;
+      }
+      .why-visual {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .big-number {
+        font-family: "Cairo", sans-serif;
+        font-size: 16rem;
+        font-weight: 800;
+        line-height: 1;
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
+        user-select: none;
+        position: relative;
+      }
+      .big-number::after {
+        content: "✓";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 5rem;
+        color: var(--accent);
+        -webkit-text-stroke: 0;
+      }
+      /* ============ CTA / CONTACT ============ */
+      .cta-section {
+        text-align: center;
+        padding: 8rem 3rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-bg {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 80% 60% at 50% 50%,
+          rgba(79, 110, 247, 0.1) 0%,
+          transparent 70%
+        );
+      }
+      .cta-section .section-title {
+        max-width: 700px;
+        margin: 0 auto 1.2rem;
+      }
+      .cta-section .section-sub {
+        margin: 0 auto 3rem;
+        text-align: center;
+      }
+      .contact-row {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        position: relative;
+        z-index: 2;
+      }
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        padding: 0.9rem 1.5rem;
+        border-radius: 16px;
+        text-decoration: none;
+        color: var(--white);
+        font-size: 0.9rem;
+        transition: all 0.25s;
+      }
+      .contact-item:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(79, 110, 247, 0.15);
+      }
+      .contact-label {
+        font-size: 0.68rem;
+        color: var(--muted);
+        display: block;
+        line-height: 1;
+        margin-bottom: 0.2rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .contact-val {
+        font-size: 0.88rem;
+        font-weight: 500;
+        display: block;
+      }
+      .contact-emoji {
+        font-size: 1.4rem;
+      }
+      /* ============ FOOTER ============ */
+      footer {
+        padding: 2rem 3rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      footer p {
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+      .footer-badge {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .flutter-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--accent);
+        border-radius: 50%;
+        animation: pulse 2s ease infinite;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      /* ============ RESPONSIVE: TABLET & MOBILE ============ */
+      @media (max-width: 900px) {
+        nav {
+          padding: 1.2rem 1.5rem;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hero {
+          padding: 7rem 1.5rem 4rem;
+        }
+        .hero-stats {
+          display: none;
+        }
+        section,
+        #portfolio {
+          padding: 4rem 1.5rem;
+        }
+        .project-card:nth-child(n) {
+          grid-column: span 12;
+        }
+        .why-grid {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+        .why-visual {
+          display: none;
+        }
+        footer {
+          padding: 1.5rem;
+        }
+      }
+
+      /* Extra-small phones */
+      @media (max-width: 420px) {
+        h1 {
+          font-size: clamp(2.6rem, 12vw, 3.4rem);
+        }
+        .hero-sub {
+          font-size: 1rem;
+        }
+        section,
+        #portfolio {
+          padding: 3rem 1.25rem;
+        }
+        .hero {
+          padding: 6rem 1.25rem 3rem;
+        }
+        .btn-primary,
+        .btn-secondary {
+          width: 100%;
+          justify-content: center;
+        }
+        .hero-actions {
+          flex-direction: column;
+        }
+        .contact-item {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============ NAV ============ -->
+    <nav>
+      <div class="nav-logo">م<span>.</span>جميل</div>
+      <ul class="nav-links">
+        <li><a href="#services">الخدمات</a></li>
+        <li><a href="#portfolio">الأعمال</a></li>
+        <li><a href="#why">ليه أنا</a></li>
+        <li><a href="#contact">تواصل</a></li>
+      </ul>
+      <a href="tel:+201102535450" class="nav-cta">وظّفني ←</a>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <div class="hero-tag">متاح لاستقبال مشاريع جديدة · القاهرة، مصر</div>
+        <h1>
+          <!-- تطبيقات<br /> -->
+          <span class="accent">تطبيقات </span><br />
+          <span class="outline">بتوصل للسوق فعلاً.</span>
+        </h1>
+        <p class="hero-sub">
+          أنا <strong>محمد جميل</strong> — مطور Flutter من القاهرة. بابني
+          تطبيقات موبايل لأنظمة iOS وAndroid. كود نضيف، أنيميشن سلس، من غير
+          مفاجآت.
+        </p>
+        <div class="tech-pills">
+          <span class="pill">Flutter</span>
+          <span class="pill">Firebase</span>
+          <span class="pill">REST APIs</span>
+          <span class="pill">Bloc</span>
+          <span class="pill">Animations</span>
+          <span class="pill">UI/UX</span>
+          <span class="pill">Business Logic</span>
+        </div>
+        <div class="hero-actions">
+          <a href="#portfolio" class="btn-primary">شوف شغلي ↓</a>
+          <a href="#contact" class="btn-secondary">يلا نتكلم</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">تطبيق تم بناؤه</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">4</div>
+          <div class="stat-label">مجالات مختلفة</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">1</div>
+          <div class="stat-label">فريم وورك واحد</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="services">
+      <div class="reveal">
+        <p class="section-label">إيه اللي بعمله</p>
+        <h2 class="section-title">تطوير Flutter<br />من الألف للياء</h2>
+        <p class="section-sub">
+          مطور واحد، مسؤول عن الشغل كله. من فكرتك لحد ما التطبيق ينزل على
+          المتجر.
+        </p>
+      </div>
+      <div class="services-grid reveal">
+        <div class="service-card">
+          <span class="service-icon">📱</span>
+          <h3>تطوير تطبيق كامل</h3>
+          <p>
+            تطبيقات Flutter كاملة لأنظمة iOS وAndroid. بنية كود نظيفة باستخدام
+            Bloc، كود قابل للتوسع، ومنطق عمل كامل من الصفر.
+          </p>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">🔥</span>
+          <h3>ربط Firebase</h3>
+          <p>
+            قواعد بيانات لحظية، تسجيل دخول، إشعارات، ودوال سحابية — كل ده متكامل
+            وجاهز للإطلاق الفعلي.
+          </p>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">🎨</span>
+          <h3>تنفيذ واجهات UI/UX</h3>
+          <p>
+            شاشات مطابقة للتصميم بالبكسل مع أنيميشن سلس. سواء عندك تصميم Figma
+            جاهز أو مجرد فكرة في دماغك، كل تفصيلة هتتعمل بعناية.
+          </p>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">🔌</span>
+          <h3>ربط REST API</h3>
+          <p>
+            ربط التطبيق بأي باك إند. طبقات بيانات نظيفة، معالجة أخطاء صحيحة،
+            وطلبات شبكة محسّنة للأداء.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PORTFOLIO / PROJECTS ============ -->
+    <!-- Each .project-card below needs one image. See README notes at bottom of file for exact filenames + upload instructions. -->
+    <section id="portfolio">
+      <div class="portfolio-header reveal">
+        <div>
+          <p class="section-label">أعمال مختارة</p>
+          <h2 class="section-title">5 تطبيقات.<br />4 مجالات.</h2>
+        </div>
+        <p class="section-sub" style="max-width: 320px">
+          كل مشروع اتبنى بـ Flutter مع التركيز على الأداء وتجربة الاستخدام
+          وسهولة الاستخدام الفعلية.
+        </p>
+      </div>
+      <div class="portfolio-grid">
+        <div class="project-card reveal">
+          <div class="project-arrow">↗</div>
+          <!-- IMAGE SLOT: put your screenshot file here named exactly "iPhone_17.png" in the same folder as this HTML file. Recommended: 1080x1920 portrait phone screenshot or device mockup PNG. -->
+          <img
+            src="iPhone_17.png"
+            alt="Food Delivery App"
+            class="project-img"
+          />
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag tag-red">توصيل طعام</span>
+              <span class="tag tag-red">Flutter</span>
+              <span class="tag tag-red">تطبيق كامل</span>
+            </div>
+            <h3>Burger Palace — توصيل طعام</h3>
+            <p>
+              تطبيق طلب طعام كامل بشاشة رئيسية، تفاصيل منتج (تقييمات، مكونات،
+              سعرات)، إدارة سلة، وإتمام طلب. متجاوب على كل أحجام الشاشات، ومبني
+              مع مراعاة الأداء وقابلية التوسع.
+            </p>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-arrow">↗</div>
+          <!-- IMAGE SLOT: put your screenshot file here named exactly "iPhone_18.png" in the same folder as this HTML file. Recommended: 1080x1920 portrait phone screenshot or device mockup PNG. -->
+          <img
+            src="iPhone_18.png"
+            alt="Dawak Healthcare App"
+            class="project-img"
+          />
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag tag-green">رعاية صحية</span>
+              <span class="tag tag-green">شات لحظي</span>
+              <span class="tag tag-green">تطبيق كامل</span>
+            </div>
+            <h3>دواك — صيدلية وشات مع دكتور</h3>
+            <p>
+              تطبيق صحي لتصفح الأدوية حسب الفئة، شات لحظي مع دكتور مع إمكانية
+              رفع الروشتة، وفلترة حسب الاحتياج الصحي. واجهة نظيفة تبعث الثقة مع
+              تنقل سلس.
+            </p>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-arrow">↗</div>
+          <!-- IMAGE SLOT: put your screenshot file here named exactly "e_commerce.png" in the same folder as this HTML file. Recommended: 1080x1920 portrait phone screenshot or device mockup PNG. -->
+          <img
+            src="e_commerce.png"
+            alt="Atelier Fashion App"
+            class="project-img"
+          />
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag tag-blue">تجارة إلكترونية</span>
+              <span class="tag tag-blue">تصميم واجهات</span>
+            </div>
+            <h3>Atelier — متجر أزياء فاخرة</h3>
+            <p>
+              واجهة تطبيق أزياء فاخرة بفئات منسّقة، شاشات تفاصيل منتج، وسلة
+              شراء. طابع بصري داكن وأنيق مع تنقل سلس ونظام تصميم مصقول.
+            </p>
+          </div>
+          <div class="ui-badge">UI Design</div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-arrow">↗</div>
+          <!-- IMAGE SLOT: put your screenshot file here named exactly "FreelanceMockUp2.png" in the same folder as this HTML file. Recommended: 1080x1920 portrait phone screenshot or device mockup PNG. -->
+          <img
+            src="FreelanceMockUp2.png"
+            alt="Maison Luxe Fashion App"
+            class="project-img"
+          />
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag tag-pink">أزياء</span>
+              <span class="tag tag-pink">تصميم واجهات</span>
+            </div>
+            <h3>Maison Luxe — أزياء راقية</h3>
+            <p>
+              واجهة متجر فاخر بشاشة تعريفية، كروت منتجات باختيار المقاس واللون،
+              سلة، وإتمام شراء. تصميم فاتح وعصري وأنيق ومصمم لزيادة المبيعات.
+            </p>
+          </div>
+          <div class="ui-badge">UI Design</div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-arrow">↗</div>
+          <!-- IMAGE SLOT: put your screenshot file here named exactly "iPhone_55.png" in the same folder as this HTML file. Recommended: 1080x1920 portrait phone screenshot or device mockup PNG. -->
+          <img
+            src="iPhone_55.png"
+            alt="Azure Photography App"
+            class="project-img"
+          />
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag tag-teal">تصوير</span>
+              <span class="tag tag-teal">مجموعات</span>
+            </div>
+            <h3>Azure — مجموعات تصوير</h3>
+            <p>
+              تطبيق لاستكشاف مجموعات تصوير مع فلترة حسب الفئة، وشاشات تفاصيل
+              (المسافة، الارتفاع، المدة). تصميم نظيف يركز على المحتوى، مبني
+              لمحبي الاستكشاف.
+            </p>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-arrow">↗</div>
+          <!-- IMAGE SLOT: put your screenshot file here named exactly "connectx.png" in the same folder as this HTML file. -->
+          <img
+            src="connectx.png"
+            alt="منصة ConnectX لتحليلات القوى العاملة"
+            class="project-img"
+          />
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="tag tag-purple">تحليلات AI</span>
+              <span class="tag tag-purple">حضور QR</span>
+              <span class="tag tag-purple">تطبيق كامل</span>
+            </div>
+            <h3>ConnectX — منصة تحليلات القوى العاملة</h3>
+            <p>
+              لوحة تحكم إدارية لمنصة تدريب وقوى عاملة، فيها تحليلات نمو لحظية،
+              رسم بياني للمشاركة اليومية، وتوقعات حضور بالذكاء الاصطناعي. كمان
+              فيها تسجيل حضور بمسح QR code وإدارة جلسات لحظية لاتخاذ قرارات
+              سريعة ومبنية على بيانات فعلية.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY WORK WITH ME ============ -->
+    <section class="why-section" id="why">
+      <div class="why-grid">
+        <div class="reveal">
+          <p class="section-label">ليه تختارني</p>
+          <h2 class="section-title">جودة محترفة.<br />أسعار صادقة.</h2>
+          <div class="why-list">
+            <div class="why-item">
+              <div class="why-icon">⚡</div>
+              <div>
+                <h4>تسليم في الميعاد دايمًا</h4>
+                <p>
+                  بحدد مواعيد واقعية وبلتزم بيها. مفيش اختفاء فجأة، هتشوف تقدم
+                  حقيقي كل يوم.
+                </p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">💬</div>
+              <div>
+                <h4>تواصل واضح</h4>
+                <p>
+                  بردّ بسرعة، بابعت تحديثات أول بأول، وبسأل الأسئلة الصح قبل ما
+                  أكتب أي سطر كود.
+                </p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">🏗️</div>
+              <div>
+                <h4>كود جاهز للإطلاق الفعلي</h4>
+                <p>
+                  بنية نظيفة باستخدام Bloc، ربط REST API، وFirebase — كود مبني
+                  عشان يكبر من غير مشاكل.
+                </p>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="why-icon">🔁</div>
+              <div>
+                <h4>تعديلات مجانية لحد ما يظبط</h4>
+                <p>
+                  لو حاجة مش مظبوطة، بصلحها. رضاك هو الهدف، مش مجرد إنهاء
+                  المهمة.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="why-visual reveal">
+          <div class="big-number">5</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT / CTA ============ -->
+    <section class="cta-section" id="contact">
+      <div class="cta-bg"></div>
+      <p
+        class="section-label"
+        style="
+          position: relative;
+          z-index: 2;
+          display: block;
+          text-align: center;
+        "
+      >
+        جاهز تبني تطبيقك؟
+      </p>
+      <h2 class="section-title reveal" style="position: relative; z-index: 2">
+        يلا نحوّل فكرتك<br />لتطبيق حقيقي.
+      </h2>
+      <p
+        class="section-sub reveal"
+        style="
+          position: relative;
+          z-index: 2;
+          text-align: center;
+          margin: 0 auto 3rem;
+        "
+      >
+        ابعتلي تفاصيل مشروعك وهرد عليك خلال ساعات قليلة — مع تقدير مبدئي مجاني
+        للوقت المطلوب.
+      </p>
+      <div class="contact-row reveal">
+        <a href="mailto:mohamed.gamil.khalaf1@gmail.com" class="contact-item">
+          <span class="contact-emoji">✉️</span>
+          <div>
+            <span class="contact-label">إيميل</span
+            ><span class="contact-val">mohamed.gamil.khalaf1@gmail.com</span>
+          </div>
+        </a>
+        <a href="tel:+201102535450" class="contact-item">
+          <span class="contact-emoji">📞</span>
+          <div>
+            <span class="contact-label">تليفون / واتساب</span
+            ><span class="contact-val">(+20) 011 0253 5450</span>
+          </div>
+        </a>
+        <a
+          href="https://mostaql.com/u/MohamedGamil13"
+          target="_blank"
+          class="contact-item"
+        >
+          <span class="contact-emoji">🌙</span>
+          <div>
+            <span class="contact-label">مستقل</span
+            ><span class="contact-val">محمد جميل</span>
+          </div>
+        </a>
+        <a
+          href="https://nafezly.com/u/MohamedGamil13/portfolio"
+          target="_blank"
+          class="contact-item"
+        >
+          <span class="contact-emoji">🚀</span>
+          <div>
+            <span class="contact-label">نفذلي</span
+            ><span class="contact-val">محمد جميل</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer>
+      <p>© 2025 محمد جميل — مطور Flutter، القاهرة، مصر</p>
+      <div class="footer-badge">
+        <div class="flutter-dot"></div>
+        مبني بخبرة في Flutter
+      </div>
+    </footer>
+
+    <script>
+      // Scroll-reveal animation for elements with .reveal class
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e, i) => {
+            if (e.isIntersecting)
+              setTimeout(() => e.target.classList.add("visible"), i * 80);
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+    </script>
+  </body>
+</html>
